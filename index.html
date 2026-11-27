@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NOVA — thoughtfully picked everyday essentials.">
+  <title>NOVA — The Good Finds Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="announcement">GOOD THINGS, BETTER PRICES — FREE SHIPPING ON ORDERS OVER ₹1,999</div>
+  <header class="site-header">
+    <a class="logo" href="#" aria-label="NOVA home">NOVA<span>.</span></a>
+    <nav class="main-nav">
+      <a href="#shop">Shop</a><a href="#story">Our story</a><a href="#newsletter">Journal</a>
+    </nav>
+    <div class="header-actions">
+      <label class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search products..." aria-label="Search products"></label>
+      <button class="icon-btn wishlist-head" id="wishlistFilter" aria-label="Show wishlist">♡ <span class="desktop-label">Saved</span></button>
+      <button class="icon-btn cart-trigger" id="openCart" aria-label="Open cart">Bag <span class="cart-count" id="cartCount">0</span></button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">THE EVERYDAY EDIT · VOL. 04</p>
+        <h1>Find your<br><em>new favourite.</em></h1>
+        <p class="hero-desc">Little upgrades. Lovely details. Things that make every day feel a bit more you.</p>
+        <a class="button button-dark" href="#shop">Explore the collection <span>↗</span></a>
+        <div class="hero-note"><span class="note-line"></span> Curated with care, made to be loved.</div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+        <div class="hero-sticker">A LITTLE<br>MORE JOY ✳</div>
+        <img src="https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=1000&q=85" alt="Minimal home decor and lifestyle objects">
+        <div class="hero-caption">THE SLOW<br> LIVING CLUB</div>
+      </div>
+      <div class="hero-index">01 / 04</div>
+    </section>
+
+    <section class="trust-strip">
+      <div><span>✳</span> Thoughtfully curated</div><div><span>↗</span> Easy returns</div><div><span>♡</span> Loved by 10k+ shoppers</div><div><span>✦</span> Secure checkout</div>
+    </section>
+
+    <section class="shop-section" id="shop">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE GOOD FINDS</p><h2>Shop the collection<span>.</span></h2></div>
+        <p>Useful things, beautiful things,<br>and everything in between.</p>
+      </div>
+      <div class="shop-toolbar">
+        <div class="filters" id="filters">
+          <button class="filter-btn active" data-category="All">All finds <span>06</span></button>
+          <button class="filter-btn" data-category="Lifestyle">Lifestyle</button>
+          <button class="filter-btn" data-category="Home">Home</button>
+          <button class="filter-btn" data-category="Accessories">Accessories</button>
+          <button class="filter-btn" data-category="Tech">Tech</button>
+        </div>
+        <select id="sortSelect" aria-label="Sort products">
+          <option value="featured">Sort: Featured</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option><option value="rating">Top rated</option>
+        </select>
+      </div>
+      <div class="results-line"><span id="resultCount">6 lovely finds</span><button id="clearFilters" class="clear-btn">Clear filters ×</button></div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="feature-banner" id="story">
+      <div class="feature-image"><img src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1100&q=85" alt="Warm, minimal living room"></div>
+      <div class="feature-copy"><p class="eyebrow">A NOTE FROM NOVA</p><h2>Less, but<br><em>so much better.</em></h2><p>We believe the best things aren't always the loudest. They're the pieces you reach for every day, the details that make you smile, and the finds that just feel right.</p><a href="#shop" class="text-link">Get to know our edit <span>↗</span></a></div>
+    </section>
+
+    <section class="newsletter" id="newsletter">
+      <div><p class="eyebrow">THE NOVA LETTER</p><h2>A little joy<br>in your inbox.</h2><p>Fresh finds, thoughtful stories and 10% off your first order.</p></div>
+      <form id="newsletterForm"><label for="emailInput">YOUR EMAIL ADDRESS</label><div class="email-row"><input id="emailInput" type="email" placeholder="you@example.com" required><button type="submit" aria-label="Subscribe">→</button></div><small id="newsletterMessage">No spam. Just the good stuff.</small></form>
+    </section>
+  </main>
+
+  <footer><a class="logo" href="#">NOVA<span>.</span></a><p>Good finds for your everyday.</p><div class="footer-links"><a href="#shop">Shop</a><a href="#story">About</a><a href="#newsletter">Contact</a></div><small>© 2026 NOVA Studio. Made for the everyday.</small></footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="drawer-head"><div><p class="eyebrow">YOUR SELECTION</p><h2>Your bag <span id="drawerCount">(0)</span></h2></div><button class="close-btn" id="closeCart" aria-label="Close cart">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-bottom"><div class="shipping-progress"><div class="shipping-copy" id="shippingCopy">You're ₹1,999 away from free shipping</div><div class="progress-track"><span id="shippingProgress"></span></div></div><div class="subtotal"><span>Subtotal</span><strong id="subtotal">₹0</strong></div><p class="tax-note">Taxes included. Shipping calculated at checkout.</p><button class="button button-dark checkout-btn" id="checkoutBtn">Continue to checkout <span>→</span></button><button class="continue-btn" id="continueShopping">Continue shopping</button></div>
+  </aside>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
